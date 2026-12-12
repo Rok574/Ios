@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Home">
+<meta http-equiv='Cache-Control' content='no-cache, must-revalidate'>
 <title>Home Screen</title>
 <style>
 :root{
@@ -906,6 +907,15 @@ button.row:active{background:rgba(120,120,128,.2)}
 #faceOv:not(.enroll) .fwrap{display:block;position:relative;width:150px;height:150px;margin-top:18px}
 #faceOv:not(.enroll) .ticks{display:none}
 #faceOv:not(.enroll) .face-ring{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;opacity:1;border:2px solid rgba(255,255,255,.35)}
+#faceOv:not(.enroll) .fwrap{display:block;position:relative;width:150px;height:150px;margin-top:18px}
+#faceOv:not(.enroll) .ticks{display:none}
+#faceOv:not(.enroll) .face-ring{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;opacity:1;border:2px solid rgba(255,255,255,.35)}
+#faceOv:not(.enroll) .fwrap{display:block;position:relative;width:150px;height:150px;margin-top:18px}
+#faceOv:not(.enroll) .ticks{display:none}
+#faceOv:not(.enroll) .face-ring{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;opacity:1;border:2px solid rgba(255,255,255,.35)}
+#faceOv:not(.enroll) .fwrap{display:block;position:relative;width:150px;height:150px;margin-top:18px}
+#faceOv:not(.enroll) .ticks{display:none}
+#faceOv:not(.enroll) .face-ring{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;opacity:1;border:2px solid rgba(255,255,255,.35)}
 
 /* App Library */
 #wall{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s}
@@ -958,6 +968,9 @@ body.faceon .lbtm,body.faceon #su{visibility:hidden}
 #wsw{background:#0c0c0e}
 #win .view.a-calc~#bar,#win .view.a-clock~#bar{--bar:#fff}
 body:has(#wed,#wsw,.gal,#spot,#cat,#cm,#faceOv.show,#pad.show,#lock.show) #sbar{color:#fff}
+.pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
+.pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
+.pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
 .pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
 .pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
 </style>
@@ -2030,7 +2043,11 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let LW=innerWidth;
-addEventListener('resize',()=>{if(innerWidth!==LW){LW=innerWidth;render()}});
+let LH=innerHeight,rzT=0;
+const relayout=()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(drag||FD)return;scrollTo(0,0);if(innerWidth!==LW||innerHeight!==LH){LW=innerWidth;LH=innerHeight;render()}},120)};
+addEventListener('resize',relayout);addEventListener('orientationchange',relayout);
+if(window.visualViewport)visualViewport.addEventListener('resize',relayout);
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)});
 
 /* Folders */
 let FP=null,FD=null,fOpen=null,FDT=0;
@@ -2521,6 +2538,9 @@ setInterval(()=>{
 
 function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
 function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
+function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
+function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
+function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
 /* generic sheet built on the shared overlay */
 function sheet(title,nodes,onDone){
   const b=$('#ob');b.innerHTML='';
@@ -2689,7 +2709,7 @@ function settingsView(v){
     general(){
       head('General');
       group(page,null,[swRow('24-Hour Time',S,'h24',()=>{tick();xAll()}),swRow('Start on Lock Screen',S,'lockStart')]);
-      group(page,null,[row(isApp()?'Installed as App':'Add to Home Screen',{chev:1,fn:installMenu}),row('Backup & Restore',{chev:1,fn:dataMenu})]);
+      group(page,null,[row(isApp()?'Installed as App':'Add to Home Screen',{chev:1,fn:installMenu}),row('Backup & Restore',{chev:1,fn:dataMenu}),row('Check for Updates',{chev:1,fn:()=>checkUpdate(true)})]);
       let armed=false;const rs=row('Reset Everything',{tint:'var(--red)',fn:()=>{
         const l=rs.querySelector('.grow');
         if(!armed){armed=true;l.textContent='Tap Again to Erase Everything';setTimeout(()=>{armed=false;l.textContent='Reset Everything'},3000);return}
@@ -3171,8 +3191,8 @@ async function extractFaceDescriptor(video,withShifts,neural){
 function cosineSim(a,b){if(!a||!b||a.length!==b.length)return 0;let d=0;for(let i=0;i<a.length;i++)d+=a[i]*b[i];return d}
 function euclidDist(a,b){if(!a||!b||a.length!==b.length)return 99;let s=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s)}
 function scoreFaceMatch(live,stored){
-  if(live.v===3&&stored.v===3){const dist=euclidDist(live.neural,stored.neural);return{ok:dist<=0.56,strong:dist<=0.50}}
-  if(live.v===2&&stored.v===2){let best=0;for(const cv of live.shifts||[live.vec])best=Math.max(best,cosineSim(cv,stored.vec));return{ok:best>=0.58,strong:best>=0.68}}
+  if(live.v===3&&stored.v===3){const dist=euclidDist(live.neural,stored.neural);return{ok:dist<=0.45,strong:dist<=0.40}}
+  if(live.v===2&&stored.v===2){let best=0;for(const cv of live.shifts||[live.vec])best=Math.max(best,cosineSim(cv,stored.vec));return{ok:best>=0.80,strong:best>=0.90}}
   return{ok:false,strong:false};
 }
 
@@ -3286,8 +3306,8 @@ async function runFaceIdAuth(onSuccess,onFallback){
       if(d){
         seen++;
         const res=usable.map(s=>scoreFaceMatch(d,s));
-        if(res.some(r=>r.ok))hits++;
-        if(res.some(r=>r.strong)||hits>=2){
+        if(res.some(r=>r.ok))hits++;else hits=0;else hits=0;
+        if(hits>=4){
           stopFaceCam(false);fid.classList.add('ok');msg.textContent='';
           if(navigator.vibrate)navigator.vibrate(30);
           await sleep(520);
@@ -3724,6 +3744,43 @@ if(S.items.some(a=>a.kind==='weather')||((W().cfg.widgets||[]).includes('weather
   loadWx();setTimeout(()=>{if(!WX)loadWx(true)},11000);
 }
 if(S.pass||S.lockStart)lockNow();
+/* ===== auto update ===== */
+const UPD={h:null,busy:false,shown:false,snooze:0,lm:Date.parse(document.lastModified)};
+UPD.hasLM=!!UPD.lm&&Math.abs(Date.now()-UPD.lm)>5000;
+const hstr=async t=>{try{const b=await crypto.subtle.digest('SHA-256',te.encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)}};
+async function checkUpdate(manual){
+  if(UPD.busy)return;UPD.busy=true;
+  try{
+    const u=new URL(location.href);u.hash='';u.searchParams.set('_cb',Date.now());
+    const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)throw 0;
+    const lm=Date.parse(r.headers.get('last-modified')||'');let newer=false;
+    if(UPD.hasLM&&lm)newer=lm-UPD.lm>1000;
+    else{const h=await hstr(await r.text());if(UPD.h===null)UPD.h=h;else newer=h!==UPD.h}
+    if(manual)UPD.snooze=0;
+    if(newer){if(Date.now()>=UPD.snooze)showUpdate()}
+    else if(manual)banner('Software Update','Home Screen is up to date.');
+  }catch(e){if(manual)banner('Software Update','Couldn’t check for updates.')}
+  UPD.busy=false;
+}
+function showUpdate(){
+  if(UPD.shown)return;UPD.shown=true;
+  const b=el('div','banner');
+  const row_=el('div');row_.style.cssText='display:flex;gap:10px;margin-top:10px;justify-content:flex-end';
+  const bs='border:0;border-radius:14px;padding:8px 18px;font-size:15px;font-weight:600;';
+  const later=tbtn('Later',()=>{b.remove();UPD.shown=false;UPD.snooze=Date.now()+600000});later.style.cssText=bs+'background:rgba(120,120,128,.24);color:var(--ink)';
+  const go=tbtn('Update',applyUpdate);go.style.cssText=bs+'background:var(--blue);color:#fff';
+  row_.append(later,go);b.append(el('b',0,'Update Available'),el('span',0,'A new version of Home Screen is ready.'),row_);
+  document.body.appendChild(b);
+}
+async function applyUpdate(){
+  try{if('caches' in window)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+  try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+  const u=new URL(location.href);u.hash='';u.searchParams.set('v',Date.now());location.replace(u.href);
+}
+setTimeout(()=>checkUpdate(),2500);
+setInterval(()=>checkUpdate(),60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+addEventListener('online',()=>checkUpdate());
 </script>
 </body>
 </html>
