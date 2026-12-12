@@ -903,6 +903,9 @@ button.row:active{background:rgba(120,120,128,.2)}
 .ticks line{stroke:#48484a;stroke-width:1.4;stroke-linecap:round;transition:stroke .3s}
 .ticks line.on{stroke:#30d158}
 @media (prefers-reduced-motion:reduce){.push,.pop,.box,#wed,.gal,.fid,.fid .glyph{animation:none}}
+#faceOv:not(.enroll) .fwrap{display:block;position:relative;width:150px;height:150px;margin-top:18px}
+#faceOv:not(.enroll) .ticks{display:none}
+#faceOv:not(.enroll) .face-ring{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;opacity:1;border:2px solid rgba(255,255,255,.35)}
 
 /* App Library */
 #wall{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s}
@@ -955,6 +958,7 @@ body.faceon .lbtm,body.faceon #su{visibility:hidden}
 #wsw{background:#0c0c0e}
 #win .view.a-calc~#bar,#win .view.a-clock~#bar{--bar:#fff}
 body:has(#wed,#wsw,.gal,#spot,#cat,#cm,#faceOv.show,#pad.show,#lock.show) #sbar{color:#fff}
+.pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
 .pkb{border:0;background:none;color:var(--dim);font-size:17px;padding:0}
 </style>
 </head>
@@ -2515,6 +2519,7 @@ setInterval(()=>{
   if(now!==lastAlarm&&(S.alarms||[]).some(a=>a.on&&a.t===now)){lastAlarm=now;banner('Alarm',XT(d));beep()}
 },1000);
 
+function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
 function timePick(init){const [h0,m0]=(init||'07:00').split(':').map(Number),ws=el('div','wheels');ws.style.margin='10px 0';const mkw=(n,v)=>{const w=el('div','wheel');for(let i=0;i<n;i++)w.appendChild(el('div',0,p2(i)));ws.appendChild(w);setTimeout(()=>w.scrollTop=v*36,30);return w};const H=mkw(24,h0),M=mkw(60,m0);ws.value=()=>p2(Math.round(H.scrollTop/36))+':'+p2(Math.round(M.scrollTop/36));return ws}
 /* generic sheet built on the shared overlay */
 function sheet(title,nodes,onDone){
